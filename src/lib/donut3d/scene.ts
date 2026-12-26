@@ -98,8 +98,9 @@ export class DonutScene {
       reducedMotion: false,
       startPoured: true,
       shadowColor: "#3a1c12",
-      boxFit: 1,
       ...options,
+      // An option passed as undefined must not wipe out its default.
+      boxFit: options.boxFit ?? 1,
     };
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });

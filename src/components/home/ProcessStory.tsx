@@ -89,6 +89,7 @@ export function ProcessStory() {
             interactive={false}
             autoRotate={false}
             startPoured
+            boxFit={1.08}
             className="absolute inset-0"
             label={step === LAST ? `3D pink box holding ${size} donuts` : `3D donut at step ${step + 1}: ${STEPS[Math.min(step, LAST - 1)].title}`}
             fallback={<DonutArt paletteId="strawberry" fill className="!absolute inset-[12%]" />}
