@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, &));
+
+/* ------------------------------------------------------------------ */
+/* Donut House — "pink box" identity                                    */
+/* Box pink, cocoa ink, strawberry glaze, fried-dough gold.             */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  --font-sans: var(--font-hanken);
+  --font-display: var(--font-bagel);
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-cocoa: var(--cocoa);
+  --color-cream: var(--cream);
+  --color-berry: var(--berry);
+  --color-gold: var(--gold);
+  --color-lavender: var(--lavender);
+  --color-mint: var(--mint);
+  --color-box: var(--box);
+  --color-box-deep: var(--box-deep);
+  --color-ink: var(--ink);
+  --color-sugar: var(--sugar);
+  --color-blush: var(--blush);
+
+  --ease-glaze: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* Light, porcelain-and-blush palette with cocoa ink */
+  --cocoa: #3a1c12;
+  --ink: #2a130b;
+  --cream: #fff8f6;
+  --sugar: #fffcfb;
+  --blush: #fcedf0;
+  --box: #fbe0e7;
+  --box-deep: #f2c3cf;
+  --stock-hi: rgba(255, 255, 255, 0.7);
+  --hero-mix: 20%;
+  --berry: #d72f5b;
+  --gold: #c99a5b;
+  --lavender: #9b84d6;
+  --mint: #6fae7d;
+
+  --background: #fff8f6;
+  --surface: #ffffff;
+  --elevated: #fffcfb;
+  --border: #efdce0;
+  --primary: #3a1c12;
+  --secondary: #d72f5b;
+  --accent: #a9501c;
+  --success: #2f7d4c;
+  --warning: #b8691c;
+  --error: #c42f4c;
+  --foreground: #3a1c12;
+  --muted: #86594f;
+
+  --shadow-card: 0 1px 0 rgba(58, 28, 18, 0.04), 0 12px 32px -18px rgba(122, 38, 62, 0.28);
+  --shadow-float: 0 2px 0 rgba(58, 28, 18, 0.04), 0 28px 56px -24px rgba(122, 38, 62, 0.36);
+  --shadow-pop: 0 0 0 3px rgba(215, 47, 91, 0.16), 0 14px 30px -12px rgba(215, 47, 91, 0.42);
+}
+
+.dark {
+  --cocoa: #fbe4ea;
+  --ink: #170904;
+  --cream: #22110b;
+  --sugar: #2d1810;
+  --blush: #2d1810;
+  --box: #3e1a20;
+  --box-deep: #5b2535;
+  --stock-hi: rgba(255, 190, 210, 0.08);
+  --hero-mix: 14%;
+  --berry: #ff5c85;
+  --gold: #f2a65a;
+  --lavender: #bba7f0;
+  --mint: #93cfa1;
+
+  --background: #22110b;
+  --surface: #2d1810;
+  --elevated: #36201a;
+  --border: #4d2e24;
+  --primary: #fbe4ea;
+  --secondary: #ff5c85;
+  --accent: #f2a65a;
+  --success: #6fbf8f;
+  --warning: #edb25c;
+  --error: #ff7a8f;
+  --foreground: #fbe4ea;
+  --muted: #c39a90;
+
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 30px -12px rgba(0, 0, 0, 0.6);
+  --shadow-float: 0 2px 0 rgba(0, 0, 0, 0.35), 0 26px 52px -16px rgba(0, 0, 0, 0.7);
+  --shadow-pop: 0 0 0 3px rgba(255, 92, 133, 0.22), 0 16px 36px -12px rgba(255, 92, 133, 0.45);
+}
+
+@theme inline {
+  --color-shadow-card: var(--shadow-card);
+  --color-shadow-float: var(--shadow-float);
+  --color-shadow-pop: var(--shadow-pop);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                               */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 5rem;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior-x: none;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--secondary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+::selection {
+  background: color-mix(in oklab, var(--secondary) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reusable effects                                                    */
+/* ------------------------------------------------------------------ */
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: -0.005em;
+  }
+
+  .text-gradient,
+  .text-gradient-warm {
+    color: var(--secondary);
+  }
+
+  .ring-focus {
+    outline: 2.5px solid var(--secondary);
+    outline-offset: 2px;
+  }
+
+  .card-surface {
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-float {
+    background: var(--surface);
+    box-shadow: var(--shadow-float);
+  }
+
+  .glass {
+    background: color-mix(in oklab, var(--background) 80%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border-color: color-mix(in oklab, var(--border) 72%, transparent);
+  }
+
+  /* The pink-box surface: a soft card-stock tone with faint box creases. */
+  .box-stock {
+    background-color: var(--box);
+    background-image: radial-gradient(110% 70% at 30% -10%, var(--stock-hi), transparent 65%);
+  }
+
+  .animate-float {
+    animation: dh-float 6s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: dh-float 9s ease-in-out infinite;
+  }
+
+  .animate-spin {
+    animation: dh-spin 1.1s linear infinite;
+  }
+
+  .animate-shimmer {
+    background-image: linear-gradient(
+      105deg,
+      color-mix(in oklab, var(--surface) 92%, transparent) 38%,
+      color-mix(in oklab, var(--box) 60%, var(--surface)) 50%,
+      color-mix(in oklab, var(--surface) 92%, transparent) 62%
+    );
+    background-size: 220% 100%;
+    animation: dh-shimmer 1.6s ease-in-out infinite;
+  }
+
+  .animate-marquee {
+    animation: dh-marquee 38s linear infinite;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@keyframes dh-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes dh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dh-shimmer {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+
+@keyframes dh-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow,
+  .animate-shimmer,
+  .animate-marquee {
+    animation: none;
+  }
+}
