@@ -1,0 +1,7 @@
+# Same rule as the repo: no AI assistant files or internal docs
+*.md
+!README.md
+docs/
+.claude/
+node_modules/
+.next/
