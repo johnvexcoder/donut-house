@@ -1,40 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Donut House
 
-## Getting Started
+A donut shop storefront with live 3D donuts. Every donut is built in the browser with three.js: fried dough, a glaze that pours over the edges, and toppings that fall into place.
 
-First, run the development server:
+**Live site:** [donut-house.vercel.app](https://donut-house.vercel.app)
+
+> Portfolio demo. No real orders or payments are processed.
+
+## Features
+
+- **Spinnable hero donut.** Drag to spin it. Picking a flavor pulls the old glaze back and pours the new one.
+- **How a donut gets made.** Scroll to follow one ring from raw dough to fried, glazed and topped. It ends in a pink box you can switch between 4, 6 and 12 pieces.
+- **Live product pages.** The 3D donut follows the options you choose: size, glaze and toppings. Box products show the filled box.
+- **Shop flow.** Menu with filters, box builder, search (Ctrl K), bag, favorites and a demo checkout.
+
+## Built with
+
+Next.js 16, React 19, three.js, Tailwind CSS 4, Framer Motion and Zustand.
+
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command         | What it does                 |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Start the dev server         |
+| `npm run build` | Build for production         |
+| `npm start`     | Serve the production build   |
+| `npm run lint`  | Check the code with ESLint   |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Credits
 
-## Learn More
+Made by [Johnvexcoder](https://johnvexcoder.github.io/).
 
-To learn more about Next.js, take a look at the following resources:
+[![Portfolio](https://img.shields.io/badge/Johnvexcoder-Portfolio-3a1c12?style=for-the-badge&logo=googlechrome&logoColor=white)](https://johnvexcoder.github.io/)
+[![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/johnvexcoder/donut-house)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support_me-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/johnvexcoder)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- 🌐 [Johnvexcoder](https://johnvexcoder.github.io/): portfolio
+- <img src="https://cdn.simpleicons.org/github" width="14" height="14" alt=""> [Repository](https://github.com/johnvexcoder/donut-house): source code
+- ☕ [Support on Ko-fi](https://ko-fi.com/johnvexcoder): donations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Support the project
 
-## Deploy on Vercel
+If you like Donut House, you can buy me a coffee. Every donation helps me keep building.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## Build Status
-
-The project requires additional work to fix TypeScript errors for a clean build. See the detailed build summary for remaining issues.
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/johnvexcoder)
